@@ -5,18 +5,22 @@ import { getSubjectColor } from '@/lib/utils';
 import SearchInput from '@/components/SearchInput';
 import SubjectFilter from '@/components/SubjectFilter';
 
+
+// Force dynamic rendering for Vercel
+export const dynamic = 'force-dynamic';
+
 // Define the props interface for a Next.js page
 interface PageProps {
-    searchParams: {
-        subject?: string;
-        topic?: string;
-    };
+    searchParams: Promise<{ subject?: string; topic?: string }>;
 }
 
 const CompanionsLibrary = async ({ searchParams }: PageProps) => {
+    // Resolve the searchParams Promise
+    const resolvedSearchParams = await searchParams;
+
     // Directly access subject and topic with fallback to empty string
-    const subject = searchParams.subject ?? '';
-    const topic = searchParams.topic ?? '';
+    const subject = resolvedSearchParams.subject ?? '';
+    const topic = resolvedSearchParams.topic ?? '';
 
     // Fetch companions with subject and topic
     const companions = await getAllCompanions({ subject, topic });
