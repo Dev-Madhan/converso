@@ -14,7 +14,7 @@ const Page = () => {
         <section className='home-section'>
             <CompanionCard
             id='123'
-            name="Neura the Brainy Explorer"
+            name="Neura: Brainy Explorer"
             topic="Neural Network of the Brain"
             subject='Science'
             duration={45}
@@ -22,7 +22,7 @@ const Page = () => {
 
             <CompanionCard
                 id='456'
-                name="Countsy the Number Wizard"
+                name="Countsy: Number Wizard"
                 topic="Derivatives & Integrals"
                 subject='Maths'
                 duration={30}
@@ -30,7 +30,7 @@ const Page = () => {
 
             <CompanionCard
                 id='789'
-                name="Verba the Vocabulary Builder"
+                name="Verba: Vocab Builder"
                 topic="English Literature"
                 subject='Language'
                 duration={30}

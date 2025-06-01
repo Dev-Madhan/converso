@@ -9,7 +9,7 @@ import {usePathname} from "next/navigation";
 const navItems = [
     {label: 'Home', href: '/'},
     {label: 'Companions', href: '/companions'},
-    {label: 'My Journey', href: 'my-journey'}
+    {label: 'Path', href: 'my-journey'}
 
 ]
 
@@ -23,7 +23,6 @@ const NavItems = () => {
                     key={label}
                     href={href}
                     className={cn(pathname === href && 'text-primary font-semibold')}>
-
                     {label}
                 </Link>
             ))}

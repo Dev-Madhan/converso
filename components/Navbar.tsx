@@ -14,7 +14,7 @@ const Navbar = () => {
 
             <div className='flex items-center gap-8'>
                 <NavItems />
-                <p>Sign In</p>
+                <p>SignIn</p>
             </div>
         </nav>
     )
