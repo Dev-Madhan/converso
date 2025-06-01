@@ -3,17 +3,17 @@ import { getAllCompanions } from '@/lib/actions/companion.actions';
 import CompanionCard from '@/components/CompanionCard';
 import { getSubjectColor } from '@/lib/utils';
 import SearchInput from '@/components/SearchInput';
-import SubjectFilter from "@/components/SubjectFilter";
+import SubjectFilter from '@/components/SubjectFilter';
 
-// Define the SearchParams interface for type safety
-interface SearchParams {
+// Define the props interface for a Next.js page
+interface PageProps {
     searchParams: {
         subject?: string;
         topic?: string;
     };
 }
 
-const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
+const CompanionsLibrary = async ({ searchParams }: PageProps) => {
     // Directly access subject and topic with fallback to empty string
     const subject = searchParams.subject ?? '';
     const topic = searchParams.topic ?? '';
@@ -27,7 +27,7 @@ const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
                 <h1>Companion Library</h1>
                 <div className="flex gap-4">
                     <SearchInput />
-                    <SubjectFilter/>
+                    <SubjectFilter />
                 </div>
             </section>
 
