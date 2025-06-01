@@ -2,6 +2,7 @@ import React from 'react'
 import Link from "next/link";
 import Image from "next/image";
 import NavItems from "@/components/NavItems";
+import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 
 const Navbar = () => {
     return (
@@ -13,8 +14,16 @@ const Navbar = () => {
             </Link>
 
             <div className='flex items-center gap-8'>
-                <NavItems />
-                <p>SignIn</p>
+                <NavItems/>
+                <SignedOut>
+                        <SignInButton>
+                            <button className='btn-signin'>SignIn</button>
+                        </SignInButton>
+                </SignedOut>
+
+                <SignedIn>
+                    <UserButton afterSignOutUrl="/"/>
+                </SignedIn>
             </div>
         </nav>
     )
