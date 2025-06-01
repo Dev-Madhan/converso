@@ -41,7 +41,6 @@ const SearchInput = () => {
 
         // Cleanup timeout on unmount or when dependencies change
         return () => clearTimeout(delayDebounce);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchQuery, pathname, searchParams, router]);
 
     return (

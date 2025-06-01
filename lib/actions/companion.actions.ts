@@ -1,11 +1,26 @@
 'use server';
 
-import { auth } from "@clerk/nextjs/server";
-import { createSupabaseClient } from "@/lib/supabase";
+import { auth } from '@clerk/nextjs/server';
+import { createSupabaseClient } from '@/lib/supabase';
 
 // Define interfaces for type safety
-interface CreateCompanion {
-    [key: string]: any; // Replace with actual companion fields
+interface Companion {
+    id: string;
+    subject: string;
+    name: string;
+    topic: string;
+    duration: number;
+    author: string;
+    // Add other fields as needed based on your Supabase table schema
+}
+
+interface CreateCompanion extends Omit<Companion, 'id' | 'author'> {
+    // Define specific fields for creating a companion, excluding id and author
+    subject: string;
+    name: string;
+    topic: string;
+    duration: number;
+    // Add other fields as needed
 }
 
 interface GetAllCompanions {
@@ -19,7 +34,7 @@ export const createCompanion = async (formData: CreateCompanion) => {
     const { userId: author } = await auth();
 
     if (!author) {
-        throw new Error("User not authenticated");
+        throw new Error('User not authenticated');
     }
 
     const supabase = createSupabaseClient();
@@ -31,18 +46,18 @@ export const createCompanion = async (formData: CreateCompanion) => {
         .single(); // Use single() since we expect one record
 
     if (error || !data) {
-        throw new Error(error?.message || "Failed to create a companion");
+        throw new Error(error?.message || 'Failed to create a companion');
     }
 
-    return data;
+    return data as Companion;
 };
 
 export const getAllCompanions = async ({
                                            limit = 10,
                                            page = 1,
                                            subject,
-                                           topic
-                                       }: GetAllCompanions) => {
+                                           topic,
+                                       }: GetAllCompanions): Promise<Companion[]> => {
     const supabase = createSupabaseClient();
 
     let query = supabase.from('companions').select('*'); // Explicitly select all columns
@@ -66,7 +81,7 @@ export const getAllCompanions = async ({
     const { data: companions, error } = await query;
 
     if (error) {
-        throw new Error(error.message || "Failed to fetch companions");
+        throw new Error(error.message || 'Failed to fetch companions');
     }
 
     return companions || []; // Return empty array if no data

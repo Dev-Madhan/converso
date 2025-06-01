@@ -1,40 +1,46 @@
-"use client";
-import React, { useEffect, useState } from "react";
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "./ui/select";
-import { subjects } from "@/constants";
-import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
-import { formUrlQuery, removeKeysFromUrlQuery } from "@jsmastery/utils";
+} from './ui/select';
+import { subjects } from '@/constants';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { formUrlQuery, removeKeysFromUrlQuery } from '@jsmastery/utils';
 
 const SubjectFilter = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const query = searchParams.get("subject") || "";
+    const initialQuery = searchParams.get('subject') || '';
 
-    const [subject, setSubject] = useState(query);
+    // Initialize state with the current subject query from URL
+    const [subject, setSubject] = useState<string>(initialQuery);
+
+    // Sync state with URL query on mount or when URL changes
+    useEffect(() => {
+        setSubject(initialQuery);
+    }, [initialQuery]);
 
     useEffect(() => {
-        let newUrl = "";
-        if (subject === "all") {
+        let newUrl: string;
+        if (subject === 'all') {
             newUrl = removeKeysFromUrlQuery({
                 params: searchParams.toString(),
-                keysToRemove: ["subject"],
+                keysToRemove: ['subject'],
             });
         } else {
             newUrl = formUrlQuery({
                 params: searchParams.toString(),
-                key: "subject",
+                key: 'subject',
                 value: subject,
             });
         }
         router.push(newUrl, { scroll: false });
-    }, [subject]);
+    }, [subject, router, searchParams]);
 
     return (
         <Select onValueChange={setSubject} value={subject}>
