@@ -19,6 +19,14 @@ interface SavedMessage {
     content: string;
 }
 
+// Define VAPI message type
+interface VapiMessage {
+    type: string;
+    transcriptType?: string;
+    role: string;
+    transcript: string;
+}
+
 interface CompanionComponentProps {
     companionId: string;
     subject: string;
@@ -64,7 +72,7 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
     useEffect(() => {
         const onCallStart = () => setCallStatus(CallStatus.ACTIVE);
         const onCallEnd = () => setCallStatus(CallStatus.FINISHED);
-        const onMessage = (message: any) => {
+        const onMessage = (message: VapiMessage) => {
             if (message.type === 'transcript' && message.transcriptType === 'final') {
                 const newMessage = { role: message.role, content: message.transcript };
                 setMessages((prev) => [newMessage, ...prev]);
@@ -105,7 +113,7 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
             clientMessages: ['transcript'],
             serverMessages: [],
         };
-        // @ts-expect-error
+        // @ts-expect-error VAPI SDK types are incomplete for start method parameters
         await vapi.start(configureAssistant(voice, style), assistantOverrides);
     };
 
