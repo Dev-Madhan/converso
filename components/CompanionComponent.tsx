@@ -6,6 +6,7 @@ import { vapi } from '@/lib/vapi.sdk';
 import Image from 'next/image';
 import Lottie, { LottieRefCurrentProps } from 'lottie-react';
 import soundwaves from '@/constants/soundwaves.json';
+import { addToSessionHistory } from "@/lib/actions/companion.actions";
 
 enum CallStatus {
     INACTIVE = 'INACTIVE',
@@ -71,7 +72,20 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
 
     useEffect(() => {
         const onCallStart = () => setCallStatus(CallStatus.ACTIVE);
-        const onCallEnd = () => setCallStatus(CallStatus.FINISHED);
+
+        const onCallEnd = async () => {
+            try {
+                setCallStatus(CallStatus.FINISHED);
+                setIsSpeaking(false);
+                setIsMuted(false);
+                vapi.stop();
+                await addToSessionHistory(companionId);
+            } catch (error) {
+                console.error('Error in onCallEnd:', error);
+                setCallStatus(CallStatus.FINISHED);
+            }
+        };
+
         const onMessage = (message: VapiMessage) => {
             if (message.type === 'transcript' && message.transcriptType === 'final') {
                 const newMessage = { role: message.role, content: message.transcript };
@@ -98,7 +112,7 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
             vapi.off('speech-start', onSpeechStart);
             vapi.off('speech-end', onSpeechEnd);
         };
-    }, []);
+    }, [companionId]);
 
     const toggleMicrophone = () => {
         const isMuted = vapi.isMuted();
