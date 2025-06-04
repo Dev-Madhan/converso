@@ -119,8 +119,8 @@ export const newCompanionPermissions = async () => {
         return true;
     } else if (has({ feature: "3_companion_limit" })) {
         limit = 3;
-    } else if (has({ feature: "10_companion_limit" })) {
-        limit = 10;
+    } else if (has({ feature: "15_companion_limit" })) {
+        limit = 15;
     }
     const {error, count } = await supabase
         .from('companions')
